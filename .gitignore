@@ -1,0 +1,54 @@
+# Go + 小程序 (.gitignore)
+# 适用于 Go 项目和常见小程序（微信/支付宝/百度/uni-app 等）构建/IDE 输出与临时文件
+
+# --- Go ---
+/bin/
+/pkg/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+coverage.out
+*.prof
+
+# 如果不希望提交 vendor 目录，可去掉注释
+# /vendor/
+
+# --- 小程序 / 前端 构建产物 ---
+/dist/
+/build/
+/release/
+/upload/
+/miniprogram_npm/
+/miniprogram_dist/
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# 小程序私有/本地配置（通常含敏感信息）
+project.private.json
+project.private.*.json
+private.config.json
+
+# --- 常见 IDE / 编辑器 ---
+.vscode/
+.idea/
+*.iml
+*.sublime-*
+*.code-workspace
+
+# --- 系统 / 其他 ---
+.DS_Store
+Thumbs.db
+*.log
+*.env
+*.env.* 
+*.pem
+*.key
+
+# --- 可选：构建工具缓存、临时文件 ---
+/.cache/
+/tmp/
+/temp/

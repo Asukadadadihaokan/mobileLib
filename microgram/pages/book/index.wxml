@@ -1,0 +1,29 @@
+<!--pages/book/index.wxml-->
+<view class=".book">
+  <nav title-text="目录" />
+  <scroll-view class="book-list">
+    <view class="book-item" wx:for="{{bookList}}" wx:key="index">
+      <t-row gutter="16">
+        <t-col span="8"><t-image  width="100" height="150" src="{{item.cover}}"/></t-col>
+        <t-col  span="16">
+          <t-row>
+            <view class="book-item-title">
+              <text>{{item.title}}</text>
+            </view>
+          </t-row>
+          <t-row>
+            <view class="book-item-author">
+              <text>{{item.author}}</text>
+            </view>
+          </t-row>
+          <t-row>
+            <view class="book-item-publisher">
+              <text>{{item.publisher}}</text>
+            </view>
+          </t-row>
+        </t-col>
+      </t-row>
+    </view>
+  </scroll-view>
+</view>
+

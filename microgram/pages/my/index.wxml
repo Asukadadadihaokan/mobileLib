@@ -1,0 +1,53 @@
+<t-toast id="t-toast" />
+
+<view class="my">
+  <!-- <image class="nav-bg" src="/static/bg_navbar.png" /> -->
+  <nav title-text="我的" />
+  <view class="my-info">
+    <t-cell-group>
+      <t-cell wx:if="{{isLoad}}" bordered="{{false}}">
+        <view class="my-info__person" slot="description" bind:tap="onClickUpdateUsername">
+          <view wx:if="{{showName}}" class="name">{{showName}}</view>
+          <view wx:else class="name">点击修改用户名</view>
+        </view>
+      </t-cell>
+      <t-cell
+        wx:if="{{!isLoad}}"
+        title="请先登录/注册"
+        bordered="{{false}}"
+        t-class-title="cell-class-title"
+        t-class-center="cell-class-center"
+        bindtap="onLogin"
+      >
+      </t-cell>
+    </t-cell-group> 
+    <t-divider t-class="divider-class" />
+    <t-grid t-class="grid-class">
+      <t-grid-item
+        wx:for="{{gridList}}"
+        wx:for-item="gridItem"
+        wx:key="type"
+        text="{{gridItem.name}}"
+        icon="{{gridItem.icon}}"
+        class="grid-item {{gridItem.type === 'all' ? 'split-line' : ''}}"
+        data-data="{{gridItem}}"
+        bindclick="onEleClick"
+      />
+    </t-grid>
+  </view>
+</view>
+<t-popup
+    visible="{{visible}}"
+    usingCustomNavbar
+    bind:visible-change="onVisibleChange"
+    placement="center"
+  >
+  <view class="block block--center">
+    <t-row >
+      <t-input model:value="{{username}}"></t-input>
+    </t-row>
+    <t-row>
+      <t-button bind:tap="onUpdateUsername">确认</t-button>
+    </t-row>
+  </view>
+</t-popup>

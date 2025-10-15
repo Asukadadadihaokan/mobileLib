@@ -1,0 +1,30 @@
+<view class=".book">
+  <nav title-text="在借图书" />
+  <scroll-view class="book-list">
+    <view class="book-item" wx:for="{{borrowing}}" wx:key="index">
+      <t-row >
+        <t-col span="8">
+          <t-image  width="100" height="150" src="{{item.book.cover}}"/>
+        </t-col>
+        <t-col  span="16">
+          <t-row>
+            <view class="book-item-title">
+              <text>{{item.book.title}}</text>
+            </view>
+          </t-row>
+          <t-row>
+            <view class="book-item-author">
+              <text>{{item.book.author}}</text>
+            </view>
+          </t-row>
+          <t-row>
+            <view class="book-item-publisher">
+              <text>{{item.book.publisher}}</text>
+            </view>
+          </t-row>
+        </t-col>
+      </t-row>
+    </view>
+  </scroll-view>
+</view>
+

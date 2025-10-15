@@ -1,0 +1,5 @@
+docker compose 踩坑
+
+3.9版本以前的 depends_on是只要执行了就会开始运行，不是严格的先后运行，所以尽量用新版的
+之后是 depends_on的三种状态 service_started，service_healthy，service_completed_successfully
+其中service_started和3.9之前的是一样的，service_completed_successfully应该是容器运行一个完整的流程结束才能进行下一个，所以想服务端和中间件如mysql同时使用就需要用service_healthy， 需要配合healthcheck参数
